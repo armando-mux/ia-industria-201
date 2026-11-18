@@ -36,8 +36,16 @@ groups:
 
       # El husillo pasa del margen del procedimiento
       - alert: TemperaturaHusilloAlta
-        expr: estacion_temperatura_husillo_celsius > 70
+        expr: estacion_temperatura_husillo_celsius > 62
         for: 5s
         labels: {severidad: aviso}
         annotations:
           resumen: "El husillo de EST-01 supera 70 °C"
+
+        # La estación no responde a Prometheus: está parada o caída
+      - alert: MosquittoCaido
+        expr: up{instance="mosquitto_exporter:9234"} == 0
+        for: 10s
+        labels: {severidad: aviso}
+        annotations:
+          resumen: "El broker no responde"

@@ -11,5 +11,17 @@ JSON: {"pieza": "", "hora": "09:50", "causa": "ninguna"}
 Nota: a las 10h05 se calienta el husillo por falta de refrigerante, revisar P0322
 JSON: {"pieza": "P0322", "hora": "10:05", "causa": "refrigeracion"}
 
+Nota: a las 09:55 se detecta rebaba por falta de herramienta, revisar P0026
+JSON: {"pieza": "P0026", "hora": "09:55", "causa": "herramienta"}
+
+Nota: a las 13:15 llega nuevo operario todo correcto
+JSON: {"pieza": "", "hora": "13:15", "causa": "ninguna"}
+
+Nota: 14:00 la cámara aparece como desconectada cuando se procesa P0154
+JSON: {"pieza": "P01454", "hora": "14:00", "causa": "camara"}
+
+Nota: 14:10 se escoje otra herramienta, la P0331 con marcas
+JSON: {"pieza": "P0331", "hora": "14:10", "causa": "herramienta"}
+
 Nota: {nota}
 JSON:

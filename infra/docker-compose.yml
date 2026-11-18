@@ -10,6 +10,19 @@ services:
       - "1883:1883"
     mem_limit: 64m
 
+  mosquitto-exporter:
+    image: ghcr.io/d0ugal/mosquitto-exporter:latest
+    container_name: mosquitto_exporter
+    ports:
+      - "9234:9234"
+    environment:
+      # Apunta al nombre del servicio de mosquitto definido arriba
+      - MOSQUITTO_BROKER_ENDPOINT=tcp://mosquitto:1883
+    mem_limit: 32m
+    depends_on:
+      - mosquitto
+
+
   sensor:
     build: .
     command: ["linea.sensor"]

@@ -17,10 +17,18 @@ crudo = pd.read_csv("/data/crudo.csv")        # en tu equipo: infra/data/crudo.c
 print(f"crudo: {len(crudo)} filas, columnas {list(crudo.columns)}")
 
 # --- PASO 2: contar los problemas ----------------------------------------------
-# (pega aquí el bloque del paso 2)
+t = crudo["temperatura_c"]
+huecos = int(t.isna().sum())
+imposibles = int((t >= IMPOSIBLE).sum())
+en_decimas = int(((t > DECIMAS_DESDE) & (t < IMPOSIBLE)).sum())
+repetidas = int(crudo["pieza_id"].duplicated().sum())
+print(f"huecos={huecos} imposibles={imposibles} en_decimas={en_decimas} repetidas={repetidas}")
 
 # --- PASO 3: apartar los valores imposibles ------------------------------------
-# (pega aquí el bloque del paso 3)
+trabajo = crudo.copy()
+apartadas = trabajo[trabajo["temperatura_c"] >= IMPOSIBLE]
+trabajo.loc[trabajo["temperatura_c"] >= IMPOSIBLE, "temperatura_c"] = None
+print(f"apartadas por sensor clavado: {list(apartadas['pieza_id'])}")
 
 # --- PASO 4: corregir las unidades ---------------------------------------------
 # (pega aquí el bloque del paso 4)
