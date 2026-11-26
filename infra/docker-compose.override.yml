@@ -1,0 +1,5 @@
+# Cambios locales sobre docker-compose.yml: el broker solo escucha en el propio equipo
+services:
+  mosquitto:
+    ports: !override
+      - "127.0.0.1:1883:1883"

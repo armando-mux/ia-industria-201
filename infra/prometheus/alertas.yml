@@ -42,10 +42,11 @@ groups:
         annotations:
           resumen: "El husillo de EST-01 supera 70 °C"
 
-        # La estación no responde a Prometheus: está parada o caída
-      - alert: MosquittoCaido
-        expr: up{instance="mosquitto_exporter:9234"} == 0
+
+            # Previsión: si la tendencia de los últimos 2 minutos sigue, en 5 minutos pasará de 70 °C
+      - alert: PrevisionTemperaturaAlta
+        expr: predict_linear(estacion_temperatura_husillo_celsius[2m], 300) > 70
         for: 10s
         labels: {severidad: aviso}
         annotations:
-          resumen: "El broker no responde"
+          resumen: "Si sigue así, el husillo pasará de 70 °C en menos de 5 minutos"
